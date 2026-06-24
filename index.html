@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2-10 Superlatives — Way2English</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#4361ee;--violet:#7c3aed;--teal:#0d9488;
+  --green:#16a34a;--red:#dc2626;
+  --bg:#f8fafc;--card:#ffffff;--text:#1e293b;
+  --muted:#64748b;--border:#e2e8f0;
+  --shadow:0 4px 24px rgba(67,97,238,.10);--radius:16px
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#4361ee 55%,#7c3aed 100%);color:#fff;padding:32px 20px 24px;text-align:center}
+.hero-badge{font-size:13px;opacity:.75;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-size:28px;font-weight:800;margin-bottom:6px}
+.hero p{font-size:15px;opacity:.8}
+.stepper-wrap{background:#fff;border-bottom:1px solid var(--border);overflow-x:auto;padding:0 8px}
+.stepper{display:flex;gap:4px;min-width:max-content;padding:10px 0}
+.step-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:8px 12px;border-radius:10px;font-family:inherit;font-size:11px;color:var(--muted);transition:all .2s;min-width:64px}
+.step-btn .icon{font-size:20px}
+.step-btn:hover{background:var(--bg);color:var(--text)}
+.step-btn.active{background:#eff6ff;color:var(--blue);font-weight:700}
+.step-btn.done{color:var(--green)}
+main{max-width:760px;margin:0 auto;padding:24px 16px 120px}
+.step-panel{display:none}
+.step-panel.active{display:block;animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:20px}
+.card-title{font-size:18px;font-weight:800;margin-bottom:16px;color:var(--text)}
+.vimeo-wrap{position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;margin-bottom:20px}
+.vimeo-wrap iframe{position:absolute;inset:0;width:100%;height:100%}
+.conv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.conv-item{background:#f1f5f9;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--text)}
+.conv-item span{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+/* Key phrases */
+.phrases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.phrase-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.phrase-text{font-weight:700;font-size:14px;flex:1;line-height:1.4}
+.speak-btn{background:none;border:2px solid var(--teal);border-radius:8px;cursor:pointer;font-size:16px;padding:4px 8px;color:var(--teal);transition:all .2s;flex-shrink:0}
+.speak-btn:hover{background:var(--teal);color:#fff}
+.conv-img{width:100%;border-radius:12px;margin-bottom:16px;display:block}
+.quiz-q{font-weight:700;font-size:15px;margin:20px 0 10px}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{padding:12px 16px;border:2px solid var(--border);border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;background:#fff;text-align:left;transition:all .15s}
+.quiz-opt:hover:not(:disabled){border-color:var(--blue);background:#eff6ff}
+.quiz-opt.correct{background:#dcfce7;border-color:var(--green);color:var(--green);font-weight:700}
+.quiz-opt.wrong{background:#fee2e2;border-color:var(--red);color:var(--red)}
+.quiz-opt:disabled{cursor:default}
+.quiz-result{margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px}
+.quiz-result.pass{background:#dcfce7;color:var(--green)}
+.quiz-result.fail{background:#fff7ed;color:#ea580c}
+.pzl-outer{padding:20px;border:1px solid var(--border);border-radius:12px;margin-bottom:16px}
+.pzl-conv-title{font-weight:800;font-size:16px;margin-bottom:14px;color:var(--text)}
+.pzl-line{margin:8px 0;font-size:15px;line-height:1.9}
+.pzl-sel{padding:3px 6px;border:2px solid var(--blue);border-radius:6px;font-family:inherit;font-size:14px;background:#eff6ff;color:var(--blue);cursor:pointer;margin:0 3px}
+.pzl-audio-label{font-size:13px;color:var(--muted);margin:20px 0 6px;font-style:italic}
+.pzl-score{margin-top:10px}
+.check-btn{padding:10px 22px;background:var(--blue);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;margin-top:14px;transition:opacity .2s}
+.check-btn:hover{opacity:.85}
+.rslide{display:none}
+.rslide.active{display:block}
+.r-line{margin:7px 0;font-size:15px;line-height:1.7}
+.r-man{color:var(--teal);font-weight:600}
+.r-woman{color:var(--violet);font-weight:600}
+.r-role{font-weight:800}
+.car-nav{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.car-btn{padding:8px 16px;border:2px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;transition:all .2s}
+.car-btn:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-counter{font-size:13px;color:var(--muted);font-weight:600}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.flip-card{height:140px;perspective:800px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.flip-front{background:linear-gradient(135deg,#1e3a8a,#4361ee);color:#fff}
+.flip-front .fc-text{font-size:13px;font-weight:700;line-height:1.4}
+.flip-front .fc-hint{font-size:11px;opacity:.7;margin-top:6px}
+.flip-back{background:#fff;border:2px solid var(--border);color:var(--text);transform:rotateY(180deg)}
+.flip-back .fc-text{font-size:13px;font-weight:700;color:var(--violet);line-height:1.4}
+.flip-all-btn{margin-bottom:16px;padding:10px 20px;background:var(--violet);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;transition:opacity .2s}
+.flip-all-btn:hover{opacity:.85}
+.spslide{display:none}
+.spslide.active{display:block}
+.sp-dialog-title{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--blue)}
+.sp-interview-note{font-size:12px;color:var(--muted);font-style:italic;text-align:center;margin-bottom:14px;background:#f8fafc;padding:8px;border-radius:8px}
+.sp-line{margin:8px 0;font-size:14px;line-height:1.7}
+.sp-role{font-weight:800;color:var(--text);margin-right:6px}
+.sp-blank{display:inline-block;width:260px;border-bottom:2px dashed var(--violet);color:var(--muted);font-size:13px;font-style:italic}
+.results-fab{position:fixed;bottom:24px;right:20px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border:none;border-radius:50px;padding:14px 22px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(67,97,238,.35);z-index:100;transition:transform .2s}
+.results-fab:hover{transform:scale(1.04)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:28px;max-width:420px;width:92%;max-height:90vh;overflow-y:auto}
+.modal h2{font-size:20px;font-weight:800;margin-bottom:16px}
+.modal table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.modal td,.modal th{padding:8px 12px;border:1px solid var(--border);font-size:14px}
+.modal th{background:var(--bg);font-weight:700}
+.modal-total{font-size:18px;font-weight:800;text-align:center;margin-bottom:16px;color:var(--blue)}
+.results-textarea{width:100%;height:160px;font-family:'JetBrains Mono',monospace;font-size:12px;padding:10px;border:2px solid var(--border);border-radius:10px;resize:none;color:var(--text);background:var(--bg)}
+.copy-btn{width:100%;padding:10px;background:var(--teal);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;margin-top:8px}
+.copy-btn:hover{opacity:.85}
+.modal-close{width:100%;padding:12px;background:var(--bg);border:2px solid var(--border);border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;margin-top:10px}
+.modal-close:hover{background:#e2e8f0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">Way2English · A2 · Урок 10</div>
+  <h1>Superlatives</h1>
+  <p>What is the <em>best</em> place to visit in your country?</p>
+</header>
+
+<nav class="stepper-wrap">
+  <div class="stepper" id="stepper"></div>
+</nav>
+
+<main id="main"></main>
+
+<button class="results-fab" onclick="openResults()">📊 Результати <span id="fabScore">0/0</span></button>
+
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal">
+    <h2>📊 Результати</h2>
+    <table>
+      <thead><tr><th>Вправа</th><th>Результат</th></tr></thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+    <div class="modal-total" id="resultsTotal"></div>
+    <textarea class="results-textarea" id="resultsText" readonly></textarea>
+    <button class="copy-btn" onclick="copyResults()">📋 Копіювати для вчителя</button>
+    <button class="modal-close" onclick="document.getElementById('resultsModal').classList.remove('open')">Закрити</button>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+
+const KEY_PHRASES = [
+  'local',
+  "I'd better spring for a taxi",
+  "it's best if you do",
+  'west coast',
+  'high costs',
+  'the scariest',
+  "I've ever seen",
+  'scream throughout',
+  'crowded',
+  'the most packed',
+  'the capital',
+  'not anymore',
+  'move out'
+];
+
+const CONVS = [
+  {
+    title: 'Conversation 1 — Transport',
+    img: 'A2-10-1-Superlatives.jpg',
+    audio: 'A2-10-1-Superlatives.mp3',
+    audioFb: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-10-1-Superlatives.mp3',
+    qKey: 'q1',
+    questions: [
+      {
+        q: 'What is the most expensive way to get to the airport?',
+        opts: ['Local bus', 'Train', 'Taxi', 'Subway'],
+        ans: 2
+      },
+      {
+        q: 'What is the cheapest way to get to the airport?',
+        opts: ['Taxi', 'Train', 'Subway', 'The local bus'],
+        ans: 3
+      },
+      {
+        q: 'What does the woman decide to take?',
+        opts: ['The bus', 'The taxi', 'The subway', 'The train'],
+        ans: 1
+      }
+    ]
+  },
+  {
+    title: 'Conversation 2 — Country',
+    img: 'A2-10-2-Superlatives.jpg',
+    audio: 'A2-10-2-Superlatives.mp3',
+    audioFb: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-10-2-Superlatives.mp3',
+    qKey: 'q2',
+    questions: [
+      {
+        q: 'What place does the man recommend for visiting?',
+        opts: ['The capital', 'The east coast', 'The west coast', 'The mountains'],
+        ans: 2
+      },
+      {
+        q: 'What is a disadvantage of the west coast?',
+        opts: ['Bad weather', 'Poor food', 'Very high costs', 'Crowded streets'],
+        ans: 2
+      },
+      {
+        q: 'What is great about the west coast food?',
+        opts: ['It is cheap', 'It is simple', 'It has the best restaurants', 'It is not crowded'],
+        ans: 2
+      }
+    ]
+  },
+  {
+    title: 'Conversation 3 — Movie',
+    img: 'A2-10-3-Superlatives.jpg',
+    audio: 'A2-10-3-Superlatives.mp3',
+    audioFb: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-10-3-Superlatives.mp3',
+    qKey: 'q3',
+    questions: [
+      {
+        q: 'What does the man say about the movie?',
+        opts: ['It was boring', 'It was the scariest he has ever seen', 'It was too long', 'It was not very good'],
+        ans: 1
+      },
+      {
+        q: 'What did the man do during the film?',
+        opts: ['He slept', 'He laughed a lot', 'He was screaming', 'He left early'],
+        ans: 2
+      },
+      {
+        q: 'How was the theater?',
+        opts: ['Completely empty', 'Only a few people', 'The most packed he has ever seen', 'Half full'],
+        ans: 2
+      }
+    ]
+  },
+  {
+    title: 'Conversation 4 — City',
+    img: 'A2-10-4-Superlatives.jpg',
+    audio: 'A2-10-4-Superlatives.mp3',
+    audioFb: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-10-4-Superlatives.mp3',
+    qKey: 'q4',
+    questions: [
+      {
+        q: "What is the oldest city in the man's country?",
+        opts: ['The biggest city', 'A coastal city', 'The capital', 'A western city'],
+        ans: 2
+      },
+      {
+        q: 'Is the capital still the biggest city?',
+        opts: ['Yes, always', 'No, not anymore', 'It was never the biggest', 'It depends on the season'],
+        ans: 1
+      },
+      {
+        q: 'Why are people moving out of the capital?',
+        opts: ['It is too expensive', 'It is too crowded', 'It is not the most modern', 'It has bad food'],
+        ans: 2
+      }
+    ]
+  }
+];
+
+const PUZZLES = [
+  {
+    title: 'Conversation 1 — Transport',
+    audio: 'A2-10-1-Superlatives.mp3',
+    audioFb: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-10-1-Superlatives.mp3',
+    pKey: 'p1',
+    bank: ['better', 'expensive', 'local', 'fastest', 'best', 'cheapest', 'way', 'far'],
+    sentences: [
+      'Woman: What is the {fastest} way to get to the airport?',
+      "Man: By taxi, but it's the most {expensive}.",
+      "Woman: What's the {cheapest}?",
+      "Man: The {local} bus, but it's by {far} the slowest {way} to get there.",
+      'Woman: Hm, I {better} spring for a taxi then.',
+      "Man: Yeah, it's {best} if you do."
+    ]
+  },
+  {
+    title: 'Conversation 2 — Country',
+    audio: 'A2-10-2-Superlatives.mp3',
+    audioFb: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-10-2-Superlatives.mp3',
+    pKey: 'p2',
+    bank: ['best', 'bad', 'restaurants', 'coast', 'cost', 'expensive', 'food', 'visit'],
+    sentences: [
+      'Woman: What is the {best} place to {visit} in your country?',
+      'Man: I think the west {coast}. It has the best weather.',
+      'Woman: What about the {cost}?',
+      'Man: The costs are very high. Our most {expensive} cities are there.',
+      "Woman: Oh, that's too {bad}. What about the {food}?",
+      'Man: It\'s great. It has the best {restaurants} in the country.'
+    ]
+  },
+  {
+    title: 'Conversation 3 — Movie',
+    audio: 'A2-10-3-Superlatives.mp3',
+    audioFb: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-10-3-Superlatives.mp3',
+    pKey: 'p3',
+    bank: ['crowded', 'That', 'movie', 'most', 'screaming', 'ever', 'theatre', 'scariest'],
+    sentences: [
+      'Woman: How was the {movie} last night?',
+      "Man: Oh, it was great. It was the {scariest} movie I've {ever} seen.",
+      'Woman: Oh, really? {That} scary?',
+      'Man: Yes, I was {screaming} throughout the film.',
+      'Woman: Was it {crowded}?',
+      "Man: Yeah, it was the {most} packed I've ever seen the {theatre}."
+    ]
+  },
+  {
+    title: 'Conversation 4 — City',
+    audio: 'A2-10-4-Superlatives.mp3',
+    audioFb: 'https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-10-4-Superlatives.mp3',
+    pKey: 'p4',
+    bank: ['city', 'was', 'modern', 'country', 'moving', 'capital', 'not', 'Is'],
+    sentences: [
+      'Woman: What is the oldest {city} in your {country}?',
+      "Man: I think it's the {capital}.",
+      'Woman: {Is} it the biggest?',
+      'Man: It {was}, but not anymore.',
+      'Woman: Why are people {moving} out?',
+      "Man: Well, it's {not} the most {modern} place to live."
+    ]
+  }
+];
+
+const READING = [
+  {
+    title: 'Conversation 1 — Transport',
+    lines: [
+      {role:'Woman', text:'What is the fastest way to get to the airport?'},
+      {role:'Man', text:"By taxi, but it's the most expensive."},
+      {role:'Woman', text:"What's the cheapest?"},
+      {role:'Man', text:"The local bus. But, it's by far the slowest way to get there."},
+      {role:'Woman', text:"Hmm, I'd better spring for a taxi then."},
+      {role:'Man', text:"Yeah, it's best if you do."}
+    ]
+  },
+  {
+    title: 'Conversation 2 — Country',
+    lines: [
+      {role:'Woman', text:'What is the best place to visit in your country?'},
+      {role:'Man', text:'I think the west coast. It has the best weather.'},
+      {role:'Woman', text:'What about the cost?'},
+      {role:'Man', text:'The costs are very high. Our most expensive cities are there.'},
+      {role:'Woman', text:"Oh, that's too bad. What about the food?"},
+      {role:'Man', text:"It's great. It has the best restaurants in the country."}
+    ]
+  },
+  {
+    title: 'Conversation 3 — Movie',
+    lines: [
+      {role:'Woman', text:'How was the movie last night?'},
+      {role:'Man', text:"Oh, it was great. It was the scariest movie I've ever seen."},
+      {role:'Woman', text:'Oh, really? That scary?'},
+      {role:'Man', text:'Yes, I was screaming throughout the film.'},
+      {role:'Woman', text:'Was it crowded?'},
+      {role:'Man', text:"Yeah, it was the most packed I've ever seen the theater."}
+    ]
+  },
+  {
+    title: 'Conversation 4 — City',
+    lines: [
+      {role:'Woman', text:'What is the oldest city in your country?'},
+      {role:'Man', text:'I think it is the capital.'},
+      {role:'Woman', text:'Is it the biggest?'},
+      {role:'Man', text:'It was, but not anymore.'},
+      {role:'Woman', text:'Why are people moving out?'},
+      {role:'Man', text:"Well, it's not the most modern place to live."}
+    ]
+  }
+];
+
+const FLASHCARDS = [
+  {en:"What is the fastest way to get to the airport?", ua:"Який найшвидший спосіб добратися до аеропорту?"},
+  {en:"It's the most expensive.", ua:"Це найдорожче."},
+  {en:"It's by far the slowest.", ua:"Це набагато найповільніше."},
+  {en:"I'd better spring for a taxi.", ua:"Мені краще взяти таксі."},
+  {en:"It's best if you do.", ua:"Краще так і зробити."},
+  {en:"What is the best place to visit?", ua:"Яке найкраще місце для відвідування?"},
+  {en:"The costs are very high.", ua:"Ціни дуже високі."},
+  {en:"It has the best restaurants in the country.", ua:"Там найкращі ресторани в країні."},
+  {en:"It was the scariest movie I've ever seen.", ua:"Це був найстрашніший фільм, який я коли-небудь бачив(-ла)."},
+  {en:"I was screaming throughout the film.", ua:"Я кричав(-ла) весь фільм."},
+  {en:"It was the most packed I've ever seen.", ua:"Це було найбільш заповнене, що я коли-небудь бачив(-ла)."},
+  {en:"It's not the most modern place to live.", ua:"Це не найсучасніше місце для проживання."}
+];
+
+const SPEAKING = [
+  {
+    title: 'Діалог 1 з 4',
+    interview: false,
+    lines: [
+      {role:'Студент А', text:'Який найшвидший спосіб добратися до аеропорту?'},
+      {role:'Студент Б', text:'Думаю, таксі. Але це найдорожче.'},
+      {role:'Студент А', text:'А найдешевший?'},
+      {role:'Студент Б', text:'Автобус — але він набагато найповільніший.'},
+      {role:'Студент А', text:'Тоді краще взяти таксі!'},
+      {role:'Студент Б', text:'Так. І це найзручніше.'},
+      {role:'Студент А', text:'Де найближча зупинка таксі?'},
+      {role:'Студент Б', text:'Прямо за рогом.'}
+    ]
+  },
+  {
+    title: 'Діалог 2 з 4',
+    interview: false,
+    lines: [
+      {role:'Студент А', text:'Яке найкраще місце для відвідування в Україні?'},
+      {role:'Студент Б', text:'Я думаю, Київ. Там найбільш цікаві музеї.'},
+      {role:'Студент А', text:'А яке місто найдорожче?'},
+      {role:'Студент Б', text:'Напевно, теж Київ. Ціни там найвищі.'},
+      {role:'Студент А', text:'А де найкраща їжа?'},
+      {role:'Студент Б', text:'В Одесі! Там найкращі ресторани.'},
+      {role:'Студент А', text:'Це найкрасивіше місто на узбережжі?'},
+      {role:'Студент Б', text:'Так, мабуть!'}
+    ]
+  },
+  {
+    title: 'Діалог 3 з 4',
+    interview: true,
+    note: '🎤 Студент А перекладає запитання англійською → Студент Б відповідає про себе',
+    lines: [
+      {role:'Студент А', text:"Який найстрашніший фільм, який ти коли-небудь бачив(-ла)?"},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Ти кричав(-ла) в кінотеатрі?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Яке найкраще місце для відпочинку в Україні?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Яке місто в Україні найбільше?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Що для тебе найважливіше у поїздці — погода, їжа чи місце?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Який транспорт у твоєму місті найзручніший?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Яке місце у твоєму місті найбільш заповнене туристами?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Що найдорожче у вашому місті — їжа, транспорт чи житло?'},
+      {role:'Студент Б', blank:true}
+    ]
+  },
+  {
+    title: 'Діалог 4 з 4',
+    interview: true,
+    note: '🎤 Студент А перекладає запитання англійською → Студент Б відповідає про себе',
+    lines: [
+      {role:'Студент А', text:'Яке найстаріше місто в Україні?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Яке місто в Україні найбільше?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Яке місто найдорожче для проживання?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Яке місце в Україні ти вважаєш найгарнішим?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Яка пора року найкраща для туризму в Україні?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Який найкращий ресторан, в якому ти був(-ла)?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Що найбільш цікаве у твоєму місті?'},
+      {role:'Студент Б', blank:true},
+      {role:'Студент А', text:'Яке місто ти вважаєш найбезпечнішим для відпочинку?'},
+      {role:'Студент Б', blank:true}
+    ]
+  }
+];
+
+// ===================== STATE =====================
+
+const STEPS = [
+  {id:'watch',   icon:'🎬', label:'Watch'},
+  {id:'words',   icon:'📚', label:'Слова'},
+  {id:'conv1',   icon:'🎧', label:'Розмова 1'},
+  {id:'conv2',   icon:'🎧', label:'Розмова 2'},
+  {id:'conv3',   icon:'🎧', label:'Розмова 3'},
+  {id:'conv4',   icon:'🎧', label:'Розмова 4'},
+  {id:'puzzle',  icon:'🧩', label:'Пазл'},
+  {id:'reading', icon:'📖', label:'Читання'},
+  {id:'cards',   icon:'🃏', label:'Картки'},
+  {id:'speaking',icon:'🗣️', label:'Говоримо'}
+];
+
+const correctMap = {};
+const quizAnswered = {};
+const quizScores = {};
+const puzzleScores = {};
+const carState = {r:0, sp:0};
+
+// ===================== STEPPER =====================
+
+function buildStepper() {
+  const st = document.getElementById('stepper');
+  STEPS.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'step-btn';
+    btn.id = 'sbtn-' + i;
+    btn.innerHTML = '<span class="icon">' + s.icon + '</span><span>' + s.label + '</span>';
+    btn.onclick = () => goStep(i);
+    st.appendChild(btn);
+  });
+}
+
+function goStep(i) {
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + i).classList.add('active');
+  document.getElementById('sbtn-' + i).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function markDone(i) {
+  const b = document.getElementById('sbtn-' + i);
+  if (b) b.classList.add('done');
+}
+
+// ===================== SPEAK =====================
+
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.9;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+// ===================== QUIZ =====================
+
+function answerQuiz(qKey, qi, oi, ans, convIdx, btn) {
+  const ck = qKey + '-' + qi;
+  if (quizAnswered[ck]) return;
+  quizAnswered[ck] = true;
+  correctMap[ck] = (oi === ans);
+
+  const allOpts = btn.parentElement.querySelectorAll('.quiz-opt');
+  allOpts.forEach(b => b.disabled = true);
+  if (oi === ans) {
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+    allOpts[ans].classList.add('correct');
+  }
+
+  const total = CONVS[convIdx].questions.length;
+  const allDone = Array.from({length:total}, (_, k) => !!quizAnswered[qKey + '-' + k]).every(Boolean);
+  if (allDone) {
+    let got = 0;
+    for (let k = 0; k < total; k++) { if (correctMap[qKey + '-' + k]) got++; }
+    quizScores[qKey] = {got, total};
+    updateFab();
+    markDone(convIdx + 2);
+    document.getElementById('qresult-' + convIdx).innerHTML =
+      '<div class="quiz-result ' + (got === total ? 'pass' : 'fail') + '">' +
+      (got === total ? '🏆' : '💪') + ' Результат: ' + got + '/' + total + '</div>';
+  }
+}
+
+// ===================== PUZZLE =====================
+
+function makeSel(answer, pi, gi, bank) {
+  const shuffled = [...bank].sort(() => Math.random() - 0.5);
+  let opts = '<option value="">—</option>';
+  shuffled.forEach(w => { opts += '<option value="' + w + '">' + w + '</option>'; });
+  return '<select class="pzl-sel" data-ans="' + answer + '" data-pi="' + pi + '" data-gi="' + gi + '">' + opts + '</select>';
+}
+
+function renderPuzzleSentences(sentences, pi, bank) {
+  let html = '';
+  let gi = 0;
+  sentences.forEach(sent => {
+    const parts = sent.split(/\{([^}]+)\}/g);
+    let line = '<p class="pzl-line">';
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) { line += parts[i]; }
+      else { line += makeSel(parts[i], pi, gi, bank); gi++; }
+    }
+    line += '</p>';
+    html += line;
+  });
+  return html;
+}
+
+function checkPuzzle(pi, pKey) {
+  const sels = document.querySelectorAll('[data-pi="' + pi + '"]');
+  let got = 0;
+  const total = sels.length;
+  sels.forEach(sel => {
+    if (sel.value === sel.dataset.ans) {
+      sel.style.background = '#dcfce7'; sel.style.color = '#16a34a'; sel.style.borderColor = '#16a34a'; got++;
+    } else {
+      sel.style.background = '#fee2e2'; sel.style.color = '#dc2626'; sel.style.borderColor = '#dc2626';
+    }
+  });
+  puzzleScores[pKey] = {got, total};
+  document.getElementById('pzl-score-' + pi).innerHTML =
+    '<div class="quiz-result ' + (got === total ? 'pass' : 'fail') + '">' +
+    (got === total ? '🏆' : '💪') + ' ' + got + '/' + total + '</div>';
+  updateFab();
+  markDone(6);
+}
+
+// ===================== CAROUSEL =====================
+
+function carNav(id, dir) {
+  carState[id] = Math.max(0, Math.min(3, carState[id] + dir));
+  const idx = carState[id];
+  const prefix = id === 'r' ? 'rslide' : 'spslide';
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach((s, i) => s.classList.toggle('active', i === idx));
+  document.getElementById(id + 'prev').disabled = idx === 0;
+  document.getElementById(id + 'next').disabled = idx === 3;
+  document.getElementById(id + 'counter').textContent = (idx + 1) + ' / 4';
+  if (id === 'r'  && idx === 3) markDone(7);
+  if (id === 'sp' && idx === 3) markDone(9);
+}
+
+// ===================== FLASHCARDS =====================
+
+let allFlipped = false;
+function flipAll() {
+  allFlipped = !allFlipped;
+  document.querySelectorAll('.flip-card').forEach(c => c.classList.toggle('flipped', allFlipped));
+}
+
+// ===================== RESULTS =====================
+
+function updateFab() {
+  let g = 0, t = 0;
+  Object.values(quizScores).forEach(s   => { if (s) { g += s.got; t += s.total; } });
+  Object.values(puzzleScores).forEach(s => { if (s) { g += s.got; t += s.total; } });
+  document.getElementById('fabScore').textContent = g + '/' + t;
+}
+
+function openResults() {
+  let rows = '', g = 0, t = 0;
+  for (let i = 1; i <= 4; i++) {
+    const s = quizScores['q' + i];
+    const v = s ? s.got + '/' + s.total : '—';
+    if (s) { g += s.got; t += s.total; }
+    rows += '<tr><td>Quiz ' + i + '</td><td>' + v + '</td></tr>';
+  }
+  for (let i = 1; i <= 4; i++) {
+    const s = puzzleScores['p' + i];
+    const v = s ? s.got + '/' + s.total : '—';
+    if (s) { g += s.got; t += s.total; }
+    rows += '<tr><td>Puzzle ' + i + '</td><td>' + v + '</td></tr>';
+  }
+  document.getElementById('resultsBody').innerHTML = rows;
+  const pct   = t > 0 ? Math.round(g / t * 100) : 0;
+  const medal = pct >= 90 ? '🏆' : pct >= 70 ? '🌟' : pct >= 50 ? '👍' : '💪';
+  document.getElementById('resultsTotal').textContent = medal + ' ' + g + '/' + t + ' — ' + pct + '%';
+  let txt = 'A2-10 Superlatives\n' + '\u2500'.repeat(28) + '\n';
+  for (let i = 1; i <= 4; i++) { const s = quizScores['q' + i];   txt += 'Quiz '   + i + ': ' + (s ? s.got + '/' + s.total : '\u2014') + '\n'; }
+  for (let i = 1; i <= 4; i++) { const s = puzzleScores['p' + i]; txt += 'Puzzle ' + i + ': ' + (s ? s.got + '/' + s.total : '\u2014') + '\n'; }
+  txt += '\u2500'.repeat(28) + '\n\u0417\u0430\u0433\u0430\u043b\u043e\u043c: ' + g + '/' + t + ' (' + pct + '%) ' + medal;
+  document.getElementById('resultsText').value = txt;
+  document.getElementById('resultsModal').classList.add('open');
+}
+
+function copyResults() {
+  document.getElementById('resultsText').select();
+  document.execCommand('copy');
+  const btn = event.target;
+  btn.textContent = '\u2705 \u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e!';
+  setTimeout(() => { btn.textContent = '\ud83d\udccb \u041a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u0434\u043b\u044f \u0432\u0447\u0438\u0442\u0435\u043b\u044f'; }, 2000);
+}
+
+// ===================== BUILD UI =====================
+
+function buildUI() {
+  const main = document.getElementById('main');
+  let html = '';
+
+  // ── STEP 0: Watch ──
+  html += '<div class="step-panel active" id="panel-0"><div class="card">';
+  html += '<div class="vimeo-wrap"><iframe src="https://player.vimeo.com/video/578765814" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
+  html += '<div class="card-title">\ud83c\udfac Watch: A2-10 Superlatives</div>';
+  html += '<p style="font-size:14px;color:var(--muted);margin-bottom:14px;">\u041f\u043e\u0434\u0438\u0432\u0438\u0441\u044f \u0432\u0456\u0434\u0435\u043e. \u0421\u043a\u0456\u043b\u044c\u043a\u0438 \u0440\u043e\u0437\u043c\u043e\u0432 \u0442\u0438 \u0440\u043e\u0437\u0443\u043c\u0456\u0454\u0448?</p>';
+  html += '<div class="conv-grid">';
+  const topics = ['Transport', 'Country', 'Movie', 'City'];
+  const descs  = ['\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442 \u0434\u043e \u0430\u0435\u0440\u043e\u043f\u043e\u0440\u0442\u0443', '\u041d\u0430\u0439\u043a\u0440\u0430\u0449\u0435 \u043c\u0456\u0441\u0446\u0435 \u0434\u043b\u044f \u0432\u0456\u0437\u0438\u0442\u0443', '\u041d\u0430\u0439\u0441\u0442\u0440\u0430\u0448\u043d\u0456\u0448\u0438\u0439 \u0444\u0456\u043b\u044c\u043c', '\u041d\u0430\u0439\u0441\u0442\u0430\u0440\u0456\u0448\u0435 \u043c\u0456\u0441\u0442\u043e'];
+  for (let i = 0; i < 4; i++) {
+    html += '<div class="conv-item">Conversation ' + (i+1) + ' \u2014 ' + topics[i] + '<span>' + descs[i] + '</span></div>';
+  }
+  html += '</div></div></div>';
+
+  // ── STEP 1: Words (Key Phrases) ──
+  html += '<div class="step-panel" id="panel-1"><div class="card">';
+  html += '<div class="card-title">\ud83d\udcda \u041a\u043b\u044e\u0447\u043e\u0432\u0456 \u0444\u0440\u0430\u0437\u0438</div>';
+  html += '<p style="font-size:13px;color:var(--muted);margin-bottom:16px;">\u041d\u0430\u0442\u0438\u0441\u043d\u0438 \ud83d\udd0a \u0449\u043e\u0431 \u043f\u043e\u0447\u0443\u0442\u0438 \u0432\u0438\u043c\u043e\u0432\u0443. \u0417\u0432\u0435\u0440\u043d\u0438 \u0443\u0432\u0430\u0433\u0443 \u043d\u0430 \u0446\u0456 \u0444\u0440\u0430\u0437\u0438 \u043f\u0456\u0434 \u0447\u0430\u0441 \u0430\u0443\u0434\u0456\u044e\u0432\u0430\u043d\u043d\u044f.</p>';
+  html += '<div class="phrases-grid">';
+  KEY_PHRASES.forEach(ph => {
+    html += '<div class="phrase-item">';
+    html += '<div class="phrase-text">' + ph + '</div>';
+    html += '<button class="speak-btn" onclick="speak(\'' + ph.replace(/'/g, "\\'") + '\')">\ud83d\udd0a</button>';
+    html += '</div>';
+  });
+  html += '</div></div></div>';
+
+  // ── STEPS 2–5: Conversations ──
+  CONVS.forEach((conv, ci) => {
+    html += '<div class="step-panel" id="panel-' + (ci + 2) + '"><div class="card">';
+    html += '<div class="card-title">\ud83c\udfa7 ' + conv.title + '</div>';
+    html += '<img class="conv-img" src="' + conv.img + '" alt="' + conv.title + '">';
+    html += '<audio controls style="display:block;width:100%;margin-bottom:20px;">';
+    html += '<source src="' + conv.audio + '">';
+    html += '<source src="' + conv.audioFb + '">';
+    html += '</audio>';
+    conv.questions.forEach((q, qi) => {
+      html += '<div class="quiz-q">' + (qi + 1) + '. ' + q.q + '</div>';
+      html += '<div class="quiz-opts">';
+      q.opts.forEach((opt, oi) => {
+        html += '<button class="quiz-opt" onclick="answerQuiz(\'' + conv.qKey + '\',' + qi + ',' + oi + ',' + q.ans + ',' + ci + ',this)">' + opt + '</button>';
+      });
+      html += '</div>';
+    });
+    html += '<div id="qresult-' + ci + '"></div>';
+    html += '</div></div>';
+  });
+
+  // ── STEP 6: Puzzle ──
+  html += '<div class="step-panel" id="panel-6"><div class="card">';
+  html += '<div class="card-title">\ud83e\udde9 \u041f\u0430\u0437\u043b \u2014 Gap Fill</div>';
+  html += '<p style="font-size:14px;color:var(--muted);margin-bottom:20px;">\u0412\u0438\u0431\u0435\u0440\u0438 \u043f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u0435 \u0441\u043b\u043e\u0432\u043e \u0437 \u0432\u0438\u043f\u0430\u0434\u0430\u044e\u0447\u043e\u0433\u043e \u0441\u043f\u0438\u0441\u043a\u0443.</p>';
+  PUZZLES.forEach((pz, pi) => {
+    html += '<div class="pzl-outer" id="pzl-card-' + pi + '">';
+    html += '<div class="pzl-conv-title">' + pz.title + '</div>';
+    html += renderPuzzleSentences(pz.sentences, pi, pz.bank);
+    html += '<div class="pzl-audio-label">\ud83d\udca1 \u042f\u043a\u0449\u043e \u0442\u0440\u0435\u0431\u0430 \u2014 \u043f\u0440\u043e\u0441\u043b\u0443\u0445\u0430\u0439 \u0430\u0443\u0434\u0456\u043e \u0449\u0435 \u0440\u0430\u0437 \u2014 ' + pz.title + '</div>';
+    html += '<div id="pzl-audio-' + pi + '"></div>';
+    html += '<br><button class="check-btn" onclick="checkPuzzle(' + pi + ',\'' + pz.pKey + '\')">\u041f\u0435\u0440\u0435\u0432\u0456\u0440\u0438\u0442\u0438</button>';
+    html += '<div class="pzl-score" id="pzl-score-' + pi + '"></div>';
+    html += '</div>';
+  });
+  html += '</div></div>';
+
+  // ── STEP 7: Reading ──
+  html += '<div class="step-panel" id="panel-7"><div class="card">';
+  html += '<div class="card-title">\ud83d\udcd6 \u0427\u0438\u0442\u0430\u043d\u043d\u044f</div>';
+  html += '<p style="font-size:13px;color:var(--muted);margin-bottom:16px;">\u0427\u0438\u0442\u0430\u0439 \u0442\u0430 \u043f\u0435\u0440\u0435\u043a\u043b\u0430\u0434\u0430\u0439 \u0443\u0441\u043d\u043e. <span style="color:var(--teal);font-weight:700;">Man</span> \u2014 <span style="color:var(--violet);font-weight:700;">Woman</span></p>';
+  html += '<div class="car-nav"><button class="car-btn" id="rprev" onclick="carNav(\'r\',-1)" disabled>\u2190 \u041d\u0430\u0437\u0430\u0434</button><span class="car-counter" id="rcounter">1 / 4</span><button class="car-btn" id="rnext" onclick="carNav(\'r\',1)">\u0414\u0430\u043b\u0456 \u2192</button></div>';
+  READING.forEach((rd, ri) => {
+    html += '<div class="rslide' + (ri === 0 ? ' active' : '') + '" id="rslide' + ri + '">';
+    html += '<div style="font-weight:800;font-size:16px;margin-bottom:14px;color:var(--blue);">' + rd.title + '</div>';
+    rd.lines.forEach(ln => {
+      const cls = ln.role === 'Man' ? 'r-man' : 'r-woman';
+      html += '<div class="r-line ' + cls + '"><span class="r-role">' + ln.role + ':</span> ' + ln.text + '</div>';
+    });
+    html += '</div>';
+  });
+  html += '</div></div>';
+
+  // ── STEP 8: Flashcards ──
+  html += '<div class="step-panel" id="panel-8"><div class="card">';
+  html += '<div class="card-title">\ud83c\udccf \u041a\u0430\u0440\u0442\u043a\u0438</div>';
+  html += '<button class="flip-all-btn" onclick="flipAll()">\ud83d\udd04 \u041f\u0435\u0440\u0435\u0432\u0435\u0440\u043d\u0443\u0442\u0438 \u0432\u0441\u0456</button>';
+  html += '<div class="cards-grid">';
+  FLASHCARDS.forEach((fc, i) => {
+    html += '<div class="flip-card" id="fc-' + i + '" onclick="this.classList.toggle(\'flipped\')">';
+    html += '<div class="flip-inner">';
+    html += '<div class="flip-front"><div class="fc-text">' + fc.en + '</div><div class="fc-hint">\ud83c\uddec\ud83c\udde7 \u041f\u0435\u0440\u0435\u043a\u043b\u0430\u0434\u0430\u0439 \u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u043e\u044e</div></div>';
+    html += '<div class="flip-back"><div class="fc-text">' + fc.ua + '</div></div>';
+    html += '</div></div>';
+  });
+  html += '</div></div></div>';
+
+  // ── STEP 9: Speaking ──
+  html += '<div class="step-panel" id="panel-9"><div class="card">';
+  html += '<div class="card-title">\ud83d\udde3\ufe0f \u0413\u043e\u0432\u043e\u0440\u0438\u043c\u043e</div>';
+  html += '<div class="car-nav"><button class="car-btn" id="spprev" onclick="carNav(\'sp\',-1)" disabled>\u2190 \u041d\u0430\u0437\u0430\u0434</button><span class="car-counter" id="spcounter">1 / 4</span><button class="car-btn" id="spnext" onclick="carNav(\'sp\',1)">\u0414\u0430\u043b\u0456 \u2192</button></div>';
+  SPEAKING.forEach((sp, si) => {
+    html += '<div class="spslide' + (si === 0 ? ' active' : '') + '" id="spslide' + si + '">';
+    html += '<div class="sp-dialog-title">' + sp.title + '</div>';
+    if (sp.note) { html += '<div class="sp-interview-note">' + sp.note + '</div>'; }
+    sp.lines.forEach(ln => {
+      html += '<div class="sp-line"><span class="sp-role">' + ln.role + ':</span>';
+      if (ln.blank) {
+        html += '<span class="sp-blank">\u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u0454 \u043f\u0440\u043e \u0441\u0435\u0431\u0435 \u0430\u043d\u0433\u043b\u0456\u0439\u0441\u044c\u043a\u043e\u044e...</span>';
+      } else {
+        html += ln.text;
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  html += '</div></div>';
+
+  main.innerHTML = html;
+
+  // Puzzle audio via createElement
+  PUZZLES.forEach((pz, pi) => {
+    const container = document.getElementById('pzl-audio-' + pi);
+    const aud = document.createElement('audio');
+    aud.controls = true;
+    aud.style.cssText = 'display:block;width:100%;';
+    const s1 = document.createElement('source'); s1.src = pz.audio;
+    const s2 = document.createElement('source'); s2.src = pz.audioFb;
+    aud.appendChild(s1); aud.appendChild(s2);
+    container.appendChild(aud);
+  });
+}
+
+// ===================== INIT =====================
+buildStepper();
+buildUI();
+goStep(0);
+document.getElementById('sbtn-0').classList.add('active');
+</script>
+</body>
+</html>
