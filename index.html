@@ -143,19 +143,19 @@ main{max-width:760px;margin:0 auto;padding:24px 16px 120px}
 // ===================== DATA =====================
 
 const KEY_PHRASES = [
-  'local',
-  "I'd better spring for a taxi",
-  "it's best if you do",
-  'west coast',
-  'high costs',
-  'the scariest',
-  "I've ever seen",
-  'scream throughout',
-  'crowded',
-  'the most packed',
-  'the capital',
-  'not anymore',
-  'move out'
+  {en:'local',                          ua:'місцевий'},
+  {en:"I'd better spring for a taxi",   ua:'мені краще витратитися на таксі'},
+  {en:"it's best if you do",            ua:'краще так і зробити'},
+  {en:'west coast',                     ua:'західне узбережжя'},
+  {en:'high costs',                     ua:'високі ціни / витрати'},
+  {en:'the scariest',                   ua:'найстрашніший'},
+  {en:"I've ever seen",                 ua:'який я коли-небудь бачив(-ла)'},
+  {en:'scream throughout',              ua:'кричати весь час'},
+  {en:'crowded',                        ua:'переповнений, людний'},
+  {en:'the most packed',                ua:'найбільш заповнений'},
+  {en:'the capital',                    ua:'столиця'},
+  {en:'not anymore',                    ua:'вже ні / більше ні'},
+  {en:'move out',                       ua:'переїжджати / виїжджати'}
 ];
 
 const CONVS = [
@@ -683,8 +683,8 @@ function buildUI() {
   html += '<div class="phrases-grid">';
   KEY_PHRASES.forEach(ph => {
     html += '<div class="phrase-item">';
-    html += '<div class="phrase-text">' + ph + '</div>';
-    html += '<button class="speak-btn" onclick="speak(\'' + ph.replace(/'/g, "\\'") + '\')">\ud83d\udd0a</button>';
+    html += '<div class="phrase-text">' + ph.en + '<div style="font-size:12px;color:var(--muted);font-weight:400;margin-top:3px;">' + ph.ua + '</div></div>';
+    html += '<button class="speak-btn" onclick="speak(\'' + ph.en.replace(/'/g, "\\'") + '\')">\ud83d\udd0a</button>';
     html += '</div>';
   });
   html += '</div></div></div>';
